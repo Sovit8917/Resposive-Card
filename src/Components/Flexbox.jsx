@@ -1,8 +1,8 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const members = [
   {
-    name: "Sovit Lenka",
+    name: "Sidhart Singh",
     role: "Frontend Developer",
     img: "https://images.pexels.com/photos/23990941/pexels-photo-23990941.jpeg",
   },
@@ -54,31 +54,81 @@ const members = [
 ];
 
 function Flexbox() {
-  return (
-    <div className="min-h-screen p-10 bg-gradient-to-br from-slate-900 via-gray-900 to-black">
-      
-      {/* Heading */}
-      <h1 className="text-4xl font-bold text-center text-white mb-12">
-        Meet Our Team
-      </h1>
+  const [isDark, setIsDark] = useState(() => {
+    return localStorage.getItem("Theme") === "dark";
+  });
 
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add("dark");
+      localStorage.setItem("Theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("Theme", "light");
+    }
+  }, [isDark]);
+  return (
+    <div
+      className="
+      min-h-screen `bg-gradient-to-br` from-gray-300 via-slate-50 to-gray-300 `dark:bg-gradient-to-br`
+      dark:from-gray-900
+      dark:via-gray-800
+      dark:to-gray-900
+      p-10"
+    >
+      {/* Heading */}
+      <div
+        className="
+      flex 
+      justify-around 
+      items-center 
+      mb-3"
+      >
+        <h1 
+        className="
+        text-4xl 
+        font-bold 
+        text-center 
+        w-full 
+        dark:text-gray-200 
+        text-gray-900 
+        mb-5"
+        >
+          Meet Our Team
+        </h1>
+        <button
+          onClick={() => {
+            setIsDark(!isDark);
+          }}
+          className="
+           px-6 py-2 text-sm font-medium rounded-lg border transition
+           bg-gray-900 text-white border-gray-900
+           hover:bg-gray-700
+
+           dark:bg-gray-100 dark:text-gray-900 dark:border-gray-200
+           dark:hover:bg-gray-200"
+        >
+        {isDark ? "Light Mode" : "Dark Mode"}
+        </button>
+      </div>
       {/* Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
         {members.map((member, idx) => (
           <div
             key={idx}
             className="
-              bg-white/10
-              backdrop-blur-lg
-              border border-white/20
+              bg-white
+              dark:bg-gray-900
               rounded-2xl
               p-6
               text-center
-              shadow-xl
+              shadow-md
+              border border-gray-200
               transition
               duration-300
-              hover:scale-105
-              hover:bg-white/20
+              hover:shadow-xl
+              hover:-translate-y-1
             "
           >
             {/* Image */}
@@ -96,53 +146,47 @@ function Flexbox() {
             />
 
             {/* Text */}
-            <h2 className="text-lg font-semibold text-white">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-200">
               {member.name}
             </h2>
-            <p className="text-gray-300 text-sm mt-1">
+            <p className="text-gray-500 dark:text-gray-300 text-sm mt-1">
               {member.role}
             </p>
 
-            {/* Button */}
-            <div className="flex gap-2 ">
-            <button
-              className="
-                mt-4
-                px-4 py-1
-                bg-white/10
-                backdrop-blur-md
-                text-white
-                border border-white/20
-                rounded-xl
-                shadow-lg
-                transition
-                duration-300
-                hover:bg-white/30
-                hover:scale-105
-                active:scale-95
-              "
-            >
-              View Profile
-            </button>
-                        <button
-              className="
-                mt-4
-                px-4 py-1
-                bg-white/10
-                backdrop-blur-md
-                text-white
-                border border-white/20
-                rounded-xl
-                shadow-lg
-                transition
-                duration-300
-                hover:bg-white/30
-                hover:scale-105
-                active:scale-95
-              "
-            >
-              Contact
-            </button>
+            {/* Buttons */}
+            <div className="flex justify-center gap-3 mt-5">
+              <button
+                className="
+                  px-4 py-1.5
+                  text-sm
+                  text-gray-700
+                  dark:bg-gray-100
+                  dark:text-gray-800
+                  border border-gray-300
+                  rounded-lg
+                  transition
+                  hover:bg-gray-900
+                  hover:text-white
+                "
+              >
+                View Profile
+              </button>
+
+              <button
+                className="
+                  px-4 py-1.5
+                  text-sm
+                  text-white
+                  bg-gray-900
+                  dark:bg-gray-100
+                  dark:text-gray-800
+                  rounded-lg
+                  transition
+                  hover:bg-gray-700
+                "
+              >
+                Contact
+              </button>
             </div>
           </div>
         ))}
